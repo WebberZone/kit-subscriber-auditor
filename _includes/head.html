@@ -4,3 +4,19 @@
 <title>{{ page.title | default: site.title }}{% unless page.title == site.title %} · {{ site.title }}{% endunless %}</title>
 <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ '/site-assets/css/style.css' | relative_url }}">
+{% capture social_title %}{{ page.title | default: site.title }}{% if page.title and page.title != site.title %} · {{ site.title }}{% endif %}{% endcapture %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url | escape }}">
+<meta property="og:title" content="{{ social_title | strip | escape }}">
+<meta property="og:description" content="{{ page.description | default: site.description | strip_html | normalize_whitespace | escape }}">
+<meta property="og:image" content="{{ '/site-assets/social-preview.png' | absolute_url }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kit subscriber engagement dashboard">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ social_title | strip | escape }}">
+<meta name="twitter:description" content="{{ page.description | default: site.description | strip_html | normalize_whitespace | escape }}">
+<meta name="twitter:image" content="{{ '/site-assets/social-preview.png' | absolute_url }}">
+<meta name="twitter:image:alt" content="Kit subscriber engagement dashboard">
